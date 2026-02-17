@@ -1,0 +1,196 @@
+/* 1. RESET (The Foundation) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Crucial: Includes padding in width calculations */
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+}
+
+/* 2. REUSABLE CLASSES */
+.container {
+    max-width: 1200px; /* Limits width on big screens */
+    margin: 0 auto;    /* Centers the container */
+    padding: 0 20px;   /* Adds breathing room on sides */
+}
+
+.btn {
+    display: inline;
+    padding: 10px 25px;
+    text-decoration: none;
+    border-radius: 100px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+
+.table-light {
+color: rgb(18, 215, 18);
+/* background-color: #09ec2f; */
+}
+
+.btn-red {
+    background-color: #09ec2f;
+    color: white;
+}
+
+.btn-outline {
+    border: 1px solid #333;
+    background: transparent;
+    color: #333;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.btn:hover {
+    opacity: 0.8;
+    transform: scale(1.05); /* Slight zoom effect */
+}
+
+/* 3. NAVBAR (Using Flexbox) */
+.navbar {
+    background-color: #222;
+    color: white;
+    padding: 15px 0;
+    position: sticky; /* Sticks to top when scrolling */
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-flex {
+    display: flex; /* Makes Logo and Links sit side-by-side */
+    justify-content: space-between; /* Pushes them to edges */
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex; /* Makes list items sit side-by-side */
+    gap: 20px;     /* Space between links */
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+}
+
+/* 4. HERO SECTION */
+.hero {
+    height: 80vh;
+    background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    
+    /* Center Content Logic */
+    display: flex;
+    justify-content: center; /* Horizontal Center */
+    align-items: center;     /* Vertical Center */
+    text-align: center;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+/* 5. FLEET SECTION (Using CSS Grid) */
+.fleet-section {
+    padding: 50px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2rem;
+    color: #cb0e0e;
+}
+
+/* THE GRID SYSTEM */
+.car-grid {
+    display: grid;
+    /* This creates 3 equal columns automatically */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px; /* Space between grid items */
+}
+
+/* CAR CARD STYLING */
+.car-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden; /* Hides image corners */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.car-card:hover {
+    transform: translateY(-10px); /* Lifts card up */
+}
+
+.car-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.card-body h3 {
+    margin-bottom: 5px;
+}
+
+.details {
+    color: #ee0f0f;
+    margin-bottom: 15px;
+    font-size: 1rem;
+}
+
+.card-footer {
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+    display: flex;
+    justify-content: space-between; /* Pushes Price left and Button right */
+    align-items: center;
+}
+
+.price {
+    font-size: 1.2rem;
+    color: #dc3545;
+    font-weight: bold;
+}
+
+/* 6. RESPONSIVENESS (Mobile View) */
+/* When screen is smaller than 768px (Tablets/Phones) */
+@media (max-width: 768px) {
+    .car-grid {
+        /* Switch from 3 columns to 1 column */
+        grid-template-columns: 1fr;
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .nav-links {
+        display: none; /* Hiding menu for simplicity in this basic version */
+    }
+}
